@@ -1,0 +1,167 @@
+%%%%%%%% ICML VERSION (converted from the ICLR source) %%%%%%%%%%%%%%%%%
+% =====================================================================
+% 修改标注图例 (Revision mark legend):
+% \added{..} -> \textcolor{blue}{..} 新增内容 (blue)
+% \moved{..} -> \textcolor{orange}{..} 移位内容 (orange)
+% \movednote{..}-> orange italic note 移位说明 (where text moved)
+% =====================================================================
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs} % for professional tables
+
+% hyperref makes hyperlinks in the resulting PDF.
+\usepackage{hyperref}
+\usepackage{url}
+
+% Use the following line for the initial blind version submitted for review:
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[normalem]{ulem}
+\usepackage{placeins}
+%\usepackage{cuted}
+
+% Float placement tuning: the main-text figures are full-width (figure*) and
+% must be allowed to occupy the top of a page without being deferred.
+\renewcommand{\topfraction}{1.0}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.5}
+\renewcommand{\dbltopfraction}{1.0}
+\renewcommand{\dblfloatpagefraction}{0.5}
+\setlength{\textfloatsep}{18pt plus 3pt minus 4pt}
+\setlength{\dbltextfloatsep}{18pt plus 3pt minus 4pt}
+
+\input{math_commands.tex}
+
+% =====================================================================
+% Revision-mark macros / 修改标注宏
+% =====================================================================
+\newcommand{\added}[1]{\textcolor{blue}{#1}}
+\newcommand{\moved}[1]{\textcolor{orange}{#1}}
+\newcommand{\movednote}[1]{\textcolor{orange}{\textit{[#1]}}}
+\newcommand{\addednote}[1]{\textcolor{blue}{\textit{[#1]}}}
+\newcommand{\movedparagraph}[1]{\paragraph{\textcolor{orange}{#1}}}
+\newcommand{\addedparagraph}[1]{\paragraph{\textcolor{blue}{#1}}}
+\newenvironment{addedblock}{\color{blue}}{}
+\newenvironment{movedblock}{\color{orange}}{}
+% legacy revision macros from the ICLR source (finalized text, pass through)
+\newcommand{\hwrevised}[1]{#1}
+\newcommand{\hwrevising}[1]{#1}
+\newcommand{\gushrevised}[1]{#1}
+\newcommand{\gushrevising}[1]{#1}
+\newcommand{\symrevising}[1]{#1}
+\newcommand{\zjy}[1]{#1}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+
+% 放在导言区或表格前（深青绿 vs. 暖橙棕：色盲友好、避免红/绿误判，且不与修订蓝冲突）
+\definecolor{fp16col}{HTML}{007E6A}
+\definecolor{fp32col}{HTML}{C45500}
+
+% 右侧双行紧凑下标宏：\ecell{绝对能耗}{相对FP16下降%}{相对FP32下降%}
+\newcommand{\ecell}[3]{%
+  #1\kern1.5pt\raisebox{0.2ex}{%
+    {\renewcommand{\arraystretch}{0.92}\fontsize{6}{6.6}\selectfont%
+    \begin{tabular}{@{}l@{}}%
+      \textcolor{fp16col}{$\downarrow$#2\%}\\%
+      \textcolor{fp32col}{$\downarrow$#3\%}%
+    \end{tabular}}%
+  }%
+}
+
+% 比特传输表用双行下标宏：\bcell{绝对比特数}{相对FP16变化（含箭头）}{相对FP32变化（含箭头）}
+\newcommand{\bcell}[3]{%
+  #1\kern1.5pt\raisebox{0.2ex}{%
+    {\renewcommand{\arraystretch}{0.92}\fontsize{6}{6.6}\selectfont%
+    \begin{tabular}{@{}l@{}}%
+      \textcolor{fp16col}{#2}\\%
+      \textcolor{fp32col}{#3}%
+    \end{tabular}}%
+  }%
+}
+
+% The \icmltitle you define below is probably too long as a header.
+\icmltitlerunning{PRIME: Potential-Residual Integration for Multi-Threshold Encoding}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{\added{PRIME: Potential-Residual Integration for Multi-Threshold
+  Encoding for \mbox{Training-Free} ANN-to-SNN Conversion}}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous authors}{1}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{1}{Anonymous Institution}
+
+  \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+
+  \icmlkeywords{Machine Learning, ICML}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\noindent\footnotesize
+\textbf{\added{Revision mark legend (temporary, for review only):}}
+\added{blue $=$ added content}, \moved{orange $=$ moved content}, \movednote{orange italic $=$ move notes}.
+\par\vspace{2pt}
+
+\begin{abstract}
+By accumulating spikes over multiple timesteps, rate coding approximates the real-valued activations of an ANN, a principle that underpins numerous ANN-to-SNN conversion methods. However, the converted SNNs typically incur loss in accuracy compared to the original ANN.
+Existing methods either increase \added{the} number of timesteps or introduce more complex neuronal dynamics to reduce this accuracy gap. Yet, both approaches ultimately lead to the same outcome: redundancy either in information or in computation, thereby suffering from efficiency degradation.
+To address this issue, we propose \textbf{PRIME} (\underline{P}otential-\underline{R}esidual \underline{I}ntegration for \underline{M}ulti-threshold \underline{E}ncoding), a \textbf{training-free} multi-threshold concurrent spiking neuron framework redesigned from \added{the perspectives of information encoding and hardware data representation}\added{. }We introduce the Residual Membrane Potential Amplification (RMPA) mechanism, which replaces rate coding with Integration Coding by actively amplifying the residual membrane potential. RMPA enables the binary representation of spikes to carry substantially more information, achieving near-lossless conversion with as few as two timesteps.
+\added{Complementarily, spikes can also be directly encoded from the bit-level representation of data, replacing the conventional spike-acquisition process with a direct readout, and requiring only lightweight bit-shift and accumulation operations, as well as enabling efficient parallel spike emission. Therefore, PRIME can be applied on neuromorphic chips and can also be efficiently implemented on current mainstream binary hardware.} At $T=2$ and $D=3$, we achieve competitive performance across both vision and language benchmarks while reducing the FP32 bit-transmission cost by \added{59.38\% (18.75\% for FP16)} and \added{an estimated} \added{82.83\% of the FP32 ANN energy consumption (47.33\% of the FP16 ANN)}.
+The PRIME framework establishes a new design principle for efficient ANN-to-SNN conversion, bridging the gap between algorithmic efficiency and hardware constraints.
+\end{abstract}
+
+\input{icml_intro}
+\input{icml_relatedworks}
+\input{icml_method}
+\input{icml_experiments}
+\input{icml_conclusion}
+
+
+\section*{AI Use Statement}
+
+We used generative AI tools (large language models) to assist with the following tasks:
+\begin{itemize}
+    \item \textbf{Editing the paper for readability and presentation:} generative AI assisted in editing portions of the manuscript to improve clarity and language, including drafting or revising parts of the abstract, introduction, and the presentation of the error analysis and proofs in this revision.
+
+    \item \textbf{Formatting tables and \LaTeX\ markup.}
+\end{itemize}
+Generative AI tools were not used to generate synthetic datasets, develop theoretical models or conceptual frameworks, originate the mathematical claims or results of this work, design research methodology or experiments, or interpret results. All AI-assisted outputs were reviewed and verified by the authors, who take full responsibility for the entire content of this work, including text, claims, and references produced with the aid of generative AI.
+
+\section*{Impact Statement}
+
+This paper presents work whose goal is to advance the field of machine learning, in particular the energy-efficient deployment of neural networks through ANN-to-SNN conversion. Wider adoption of energy-efficient inference may reduce the computational cost and energy consumption of AI systems. There are many potential societal consequences of our work, none of which we feel must be specifically highlighted here.
+
+\bibliographystyle{icml2027}
+\bibliography{reference}
+
+\appendix
+% Appendix is typeset in single-column mode.
+\onecolumn
+\input{icml_appendix}
+
+\end{document}
