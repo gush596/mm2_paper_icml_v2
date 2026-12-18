@@ -87,3 +87,5 @@ pdflatex icml_main.tex
 - `01-neuron.pdf`（正文 3.2，未移动）
 - `figuers_1.pdf`、`figuers_2.pdf`（随硬件内容移至附录 A）
 - `figuersappendix.pdf`、`cifar_accuracy.pdf`、`mmlu_comparison.pdf`（附录，未移动）
+
+try
